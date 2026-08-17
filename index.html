@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>VERA — Architecture &amp; Property (Demo)</title>
+<meta name="description" content="An immersive architecture, real estate and associates experience — demonstration brand, not a real company." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+.cine-hero{position:relative; height:100vh; height:100svh; overflow:hidden; background:#0c0b08;}
+.cine-scroll{height:600vh; position:relative;}
+.cine-stage{position:sticky; top:0; height:100vh; height:100svh; overflow:hidden;}
+.cine-layer{position:absolute; inset:-6%; width:112%; height:112%; opacity:0;}
+.cine-layer img{width:100%; height:100%; object-fit:cover;}
+.cine-vignette{position:absolute; inset:0; z-index:5; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 40%, rgba(12,11,8,0) 40%, rgba(12,11,8,.55) 100%),
+  linear-gradient(180deg, rgba(12,11,8,.35) 0%, rgba(12,11,8,.05) 30%, rgba(12,11,8,.15) 60%, rgba(12,11,8,.75) 100%);}
+.cine-copy{position:absolute; inset:0; z-index:10; display:flex; flex-direction:column; justify-content:flex-end; padding:0 6vw 9vh; pointer-events:none;}
+.cine-eyebrow{color:var(--stone-2); margin-bottom:20px; opacity:0;}
+.cine-headline{font-family:var(--serif); color:var(--ivory); font-weight:400; font-size:clamp(44px,8vw,116px); line-height:.98;}
+.cine-headline .word{display:inline-block; opacity:0; transform:translateY(28px);}
+.cine-sub{max-width:440px; color:var(--stone-2); font-size:15px; line-height:1.75; margin-top:24px; opacity:0;}
+.cine-actions{display:flex; gap:16px; margin-top:36px; flex-wrap:wrap; pointer-events:auto; opacity:0;}
+.cine-scrolltag{position:absolute; bottom:30px; right:6vw; z-index:10; color:var(--stone-2); font-size:10px; letter-spacing:.2em; text-transform:uppercase; display:flex; align-items:center; gap:10px;}
+.cine-scrolltag .line{width:1px; height:44px; background:rgba(246,243,236,.4); position:relative; overflow:hidden;}
+.cine-scrolltag .line::after{content:'';position:absolute; top:0;left:0;width:100%;height:30%;background:var(--bronze-soft); animation:cue 2.4s ease-in-out infinite;}
+@keyframes cue{0%{top:-30%;}100%{top:130%;}}
+.cine-caption{position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); z-index:10; text-align:center; pointer-events:none;}
+.cine-caption span{display:inline-block; font-family:var(--serif); color:var(--ivory); font-size:clamp(24px,4vw,50px); opacity:0; padding:0 24px;}
+</style>
+</head>
+<body data-page="home">
+
+<section class="cine-hero" id="cineHero">
+  <div class="cine-scroll" id="cineScroll">
+    <div class="cine-stage">
+      <div class="cine-layer" data-i="0"><img src="" data-src="wide" alt="Wide exterior view of the demo building"></div>
+      <div class="cine-layer" data-i="1"><img src="" data-src="approach" alt="Approaching the building along the driveway"></div>
+      <div class="cine-layer" data-i="2"><img src="" data-src="facade" alt="Close view of the glass and concrete facade"></div>
+      <div class="cine-layer" data-i="3"><img src="" data-src="entrance" alt="Approaching the building entrance"></div>
+      <div class="cine-layer" data-i="4"><img src="" data-src="interior" alt="Luxury interior living space"></div>
+      <div class="cine-layer" data-i="5"><img src="" data-src="interiorDetail" alt="Interior material and light detail"></div>
+      <div class="cine-vignette"></div>
+      <div class="cine-caption" id="cineCaption">
+        <span data-i="2">FORM MEETS FUNCTION.</span>
+        <span data-i="3">STEP INSIDE.</span>
+        <span data-i="4">DESIGNED FOR THE WAY PEOPLE LIVE.</span>
+      </div>
+      <div class="cine-copy">
+        <div class="cine-eyebrow eyebrow" id="cineEyebrow">Architecture · Property · Design</div>
+        <h1 class="cine-headline" id="cineHeadline">
+          <span class="line"><span class="word">Spaces</span></span><br>
+          <span class="line"><span class="word">Designed</span></span><br>
+          <span class="line"><span class="word">With</span> <span class="word">Purpose.</span></span>
+        </h1>
+        <p class="cine-sub" id="cineSub">Thoughtful architecture, property insight and professional solutions shaped around people, place and long-term value.</p>
+        <div class="cine-actions" id="cineActions">
+          <a href="#work" class="btn btn-primary">Explore the Experience</a>
+          <a href="contact.html" class="btn btn-outline">Start a Conversation</a>
+        </div>
+      </div>
+      <div class="cine-scrolltag" id="cineScrollTag"><span>Scroll to Explore</span><div class="line"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="editorial reveal" id="transition">
+  <div class="editorial-inner">
+    <h2 class="section-title">From Vision <em class="serif">to</em> Space.</h2>
+    <p class="lead">Every project begins with an idea. The right process turns that idea into something people can experience.</p>
+    <div class="editorial-steps">
+      <div>01 — Concept</div><div>02 — Design</div><div>03 — Detail</div><div>04 — Experience</div>
+    </div>
+  </div>
+</section>
+
+<section class="cat-select">
+  <div class="container">
+    <div class="cat-head reveal">
+      <div class="eyebrow">Choose Your Path</div>
+      <h2>What Do You Do?</h2>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-card reveal" href="architecture.html">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop" alt="Architecture category">
+        <div class="ov2"></div>
+        <div class="cc-inner">
+          <h3>Architecture</h3>
+          <p>Present projects, design thinking and architectural work through a premium digital experience.</p>
+          <span class="cc-link">Explore Architecture <span class="a">→</span></span>
+        </div>
+      </a>
+      <a class="cat-card reveal" href="real-estate.html">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1000&auto=format&fit=crop" alt="Real Estate category">
+        <div class="ov2"></div>
+        <div class="cc-inner">
+          <h3>Real Estate</h3>
+          <p>Present properties, developments and opportunities with clarity and visual impact.</p>
+          <span class="cc-link">Explore Real Estate <span class="a">→</span></span>
+        </div>
+      </a>
+      <a class="cat-card reveal" href="associates.html">
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1000&auto=format&fit=crop" alt="Associates category">
+        <div class="ov2"></div>
+        <div class="cc-inner">
+          <h3>Associates</h3>
+          <p>Present professional expertise, services and project experience with credibility.</p>
+          <span class="cc-link">Explore Associates <span class="a">→</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="project-story" id="work">
+  <div class="container">
+    <div class="ps-head">
+      <div><div class="eyebrow">The Project</div><h2>Verde Residence</h2></div>
+      <div class="ps-meta">
+        <div>Category<b>Contemporary Residential</b></div>
+        <div>Location<b>Demo Location</b></div>
+        <div>Status<b>Demo Project</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="ps-scroll-holder" id="psScrollHolder">
+    <div class="container" style="position:sticky; top:10vh;">
+      <div class="ps-stage-canvas" id="psStage">
+        <div class="ps-layer" data-i="0"><img data-src="approach" src="" alt="Project overview"></div>
+        <div class="ps-layer" data-i="1"><img data-src="wide" src="" alt="Design concept"></div>
+        <div class="ps-layer" data-i="2"><img data-src="facade" src="" alt="Architecture detail"></div>
+        <div class="ps-layer" data-i="3"><img data-src="facade" src="" alt="Materials"></div>
+        <div class="ps-layer" data-i="4"><img data-src="interior" src="" alt="Interior"></div>
+        <div class="ps-layer" data-i="5"><img data-src="interiorDetail" src="" alt="Landscape"></div>
+        <div class="ps-ov"></div>
+        <div class="ps-panel">
+          <div class="step-index" id="psStepIndex">01 / 06</div>
+          <h3 id="psStepTitle">Overview</h3>
+          <p id="psStepDesc">The complete volumetric form, sited to balance privacy, light and landscape.</p>
+        </div>
+        <div class="ps-dots" id="psDots">
+          <div class="d active" data-i="0">01 Overview</div>
+          <div class="d" data-i="1">02 Concept</div>
+          <div class="d" data-i="2">03 Architecture</div>
+          <div class="d" data-i="3">04 Materials</div>
+          <div class="d" data-i="4">05 Interior</div>
+          <div class="d" data-i="5">06 Landscape</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exploded" id="exploded">
+  <div class="exploded-head reveal">
+    <div class="eyebrow">Architectural Breakdown</div>
+    <h2 class="section-title" style="margin-top:16px;">Every Element Has a Purpose.</h2>
+  </div>
+  <div class="exploded-scroll" id="explodedScroll">
+    <div style="position:sticky; top:14vh;">
+      <div class="layers-stage" id="layersStage">
+        <div class="layer" id="lay0"><span>Roof</span><span class="lbl-r">Form</span></div>
+        <div class="layer" id="lay1"><span>Upper Floor</span><span class="lbl-r">Structure</span></div>
+        <div class="layer" id="lay2"><span>Living Spaces</span><span class="lbl-r">Space</span></div>
+        <div class="layer" id="lay3"><span>Ground Floor</span><span class="lbl-r">Light</span></div>
+        <div class="layer" id="lay4"><span>Landscape</span><span class="lbl-r">Material</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio">
+  <div class="container">
+    <div class="portfolio-head reveal">
+      <h2>Selected Work</h2>
+      <p>A demonstration portfolio of fictional projects, shown to illustrate presentation style.</p>
+    </div>
+    <div class="grid-editorial" id="portfolioGrid"></div>
+    <div style="text-align:center; margin-top:8vh;"><a href="projects.html" class="btn btn-outline-dark reveal">View All Projects</a></div>
+  </div>
+</section>
+
+<section class="final-cta" id="finalCta">
+  <div class="fc-img"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=85&w=2000&auto=format&fit=crop" alt="The building at dusk"></div>
+  <div class="fc-ov"></div>
+  <div class="fc-content">
+    <h2 class="serif reveal">Let's Build Something<br>Worth Remembering.</h2>
+    <p class="reveal">Have a project, property or idea in mind?</p>
+    <div class="fc-actions reveal">
+      <a href="https://wa.me/910000000000" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp Us</a>
+      <a href="contact.html" class="btn btn-outline">Request a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+renderChrome('home');
+
+const projGridClasses = ["pc-1","pc-2","pc-3","pc-4","pc-5","pc-6"];
+document.getElementById('portfolioGrid').innerHTML = PROJECTS.map((p,i)=>`
+  <a class="proj-card reveal ${projGridClasses[i]}" href="project.html?id=${p.id}">
+    <div class="img-wrap"><img src="${p.img}" alt="${p.title} — demo project" loading="lazy"></div>
+    <div class="info"><div><h3>${p.title}</h3><div class="cat">${p.cat} — ${p.loc}</div></div><div class="arrow">→</div></div>
+  </a>`).join('');
+
+/* wire real image sources */
+document.querySelectorAll('img[data-src]').forEach(img=>{ img.src = IMG[img.dataset.src]; });
+
+gsap.registerPlugin(ScrollTrigger);
+
+/* ===== Cinematic hero sequence ===== */
+const cineStops = [0, .15, .30, .45, .62, .80, 1.0];
+const layers = gsap.utils.toArray('.cine-layer');
+layers.forEach((layer,i)=>{
+  const inPoint = cineStops[i], outPoint = cineStops[i+1] !== undefined ? cineStops[i+1] : 1;
+  const holdEnd = Math.min(1, outPoint + 0.06);
+  gsap.set(layer, {opacity: i===0?1:0, scale:1.06});
+  ScrollTrigger.create({
+    trigger:'#cineScroll', start:'top top', end:'bottom bottom', scrub:0.5,
+    onUpdate(self){
+      const t = self.progress; let op=0; const fadeLen=0.07;
+      if(t>=inPoint-fadeLen && t<inPoint) op=(t-(inPoint-fadeLen))/fadeLen;
+      else if(t>=inPoint && t<=holdEnd-fadeLen) op=1;
+      else if(t>holdEnd-fadeLen && t<=holdEnd) op=1-((t-(holdEnd-fadeLen))/fadeLen);
+      op = Math.max(0, Math.min(1, op));
+      layer.style.opacity = op;
+      const localT = Math.max(0, Math.min(1, (t-inPoint)/Math.max(0.001, outPoint-inPoint)));
+      const scale = 1.06 + localT*0.09;
+      const panX = (i%2===0? -1:1) * localT * 1.4;
+      layer.style.transform = `translateX(${panX}%) scale(${REDUCED_MOTION?1.06:scale})`;
+    }
+  });
+});
+window.__playCineIntro = function(){
+  gsap.timeline({defaults:{ease:'power3.out'}})
+    .to('.cine-eyebrow',{opacity:1,duration:.7},0.1)
+    .to('.cine-headline .word',{opacity:1,y:0,duration:.9,stagger:0.08},0.25)
+    .to('.cine-sub',{opacity:1,duration:.8},0.7)
+    .to('.cine-actions',{opacity:1,duration:.8},0.85)
+    .to('.cine-scrolltag',{opacity:1,duration:.8},0.9);
+};
+gsap.to('#cineEyebrow, #cineHeadline, #cineSub, #cineActions, #cineScrollTag',{
+  scrollTrigger:{trigger:'#cineScroll', start:'top top', end:'12% top', scrub:0.5}, opacity:0, y:-30
+});
+document.querySelectorAll('.cine-caption span').forEach(sp=>{
+  const stageIdx = parseInt(sp.dataset.i,10);
+  const inP = cineStops[stageIdx], outP = cineStops[stageIdx+1];
+  ScrollTrigger.create({
+    trigger:'#cineScroll', start:'top top', end:'bottom bottom', scrub:0.5,
+    onUpdate(self){
+      const t = self.progress; const fadeLen=0.06; let op=0;
+      if(t>=inP+0.02 && t<=outP-0.02) op=1;
+      else if(t>inP-fadeLen && t<inP+0.02) op=(t-(inP-fadeLen))/(0.02+fadeLen);
+      else if(t>outP-0.02 && t<outP+fadeLen) op=1-((t-(outP-0.02))/(0.02+fadeLen));
+      sp.style.opacity = Math.max(0,Math.min(1,op));
+    }
+  });
+});
+window.addEventListener('mousemove',(e)=>{
+  if(REDUCED_MOTION) return;
+  const mx=(e.clientX/window.innerWidth-0.5), my=(e.clientY/window.innerHeight-0.5);
+  gsap.to('.cine-stage', {x:mx*10, y:my*6, duration:1.2, ease:'power2.out'});
+});
+
+/* ===== Project story 6-stage sequence ===== */
+const psStagesMeta = [
+  {title:"Project Overview", desc:"The complete volumetric form, sited to balance privacy, light and landscape."},
+  {title:"Design Concept", desc:"The early spatial idea — orientation, massing and the relationship to site."},
+  {title:"Architecture", desc:"A closer look at the built form and how structure defines the facade."},
+  {title:"Materials", desc:"Concrete, stone and wood in balance — a restrained, tactile palette."},
+  {title:"Interior", desc:"Where light and material shape the everyday experience of the home."},
+  {title:"Landscape", desc:"Planting and hard landscape resolved as part of the architecture."},
+];
+const psLayers = gsap.utils.toArray('.ps-layer');
+psLayers.forEach((layer,i)=>gsap.set(layer,{opacity:i===0?1:0, scale:1.04}));
+ScrollTrigger.create({
+  trigger:'#psScrollHolder', start:'top top', end:'bottom bottom', scrub:0.6,
+  onUpdate(self){
+    const n = psLayers.length; const fIdx = self.progress*(n-1); const active = Math.round(fIdx);
+    psLayers.forEach((layer,i)=>{ const d=Math.abs(fIdx-i); layer.style.opacity=Math.max(0,1-d*1.6); layer.style.transform=`scale(${1.04+Math.min(d,1)*0.03})`; });
+    const st = psStagesMeta[Math.min(n-1,active)];
+    document.getElementById('psStepIndex').textContent = `0${Math.min(n-1,active)+1} / 06`;
+    document.getElementById('psStepTitle').textContent = st.title;
+    document.getElementById('psStepDesc').textContent = st.desc;
+    document.querySelectorAll('#psDots .d').forEach((d,i)=>d.classList.toggle('active', i===Math.min(n-1,active)));
+  }
+});
+
+/* ===== Exploded layers ===== */
+gsap.timeline({scrollTrigger:{trigger:'#explodedScroll', start:'top top', end:'bottom bottom', scrub:0.6}})
+  .to('#lay0',{y:-90, duration:1},0).to('#lay1',{y:-42, duration:1},0)
+  .to('#lay3',{y:42, duration:1},0).to('#lay4',{y:90, duration:1},0);
+
+if(REDUCED_MOTION){
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
